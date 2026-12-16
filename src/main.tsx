@@ -31,7 +31,7 @@ function Stage({ cake, src }: { cake?: Cake; src?: string }) {
 }
 function Brand() {
   return (
-    <a className="brand flex items-center gap-3" href="/">
+    <a className="brand flex items-center gap-3" href={import.meta.env.BASE_URL}>
       <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" />
       <span>
         Ледяное
@@ -257,6 +257,7 @@ function Details({ cake, close }: { cake: Cake; close: () => void }) {
 function App() {
   const [menu, setMenu] = useState(false),
     [selected, select] = useState<Cake | "preview" | null>(null);
+  const [route, setRoute] = useState(() => location.hash.slice(1));
   const [index, setIndex] = useState(0),
     [filter, setFilter] = useState<string>(categories[0]),
     [query, setQuery] = useState("");
@@ -270,9 +271,9 @@ function App() {
       return [];
     }
   });
-  const page = location.pathname.replace(/\/$/, "");
-  const saved = page === "/favorites",
-    catalog = page === "/catalog",
+  const page = route;
+  const saved = page === "favorites",
+    catalog = page === "catalog",
     home = !catalog && !saved;
   const featured = cakes[index];
   const visible = home
@@ -293,23 +294,28 @@ function App() {
     } catch {}
   }
   useEffect(() => {
+    const updateRoute = () => setRoute(location.hash.slice(1));
+    window.addEventListener("hashchange", updateRoute);
     if (location.hash === "#about")
       document.getElementById("about")?.scrollIntoView();
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenu(false);
     };
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("hashchange", updateRoute);
+      window.removeEventListener("keydown", key);
+    };
   }, []);
   const links = (
     <>
-      <a aria-current={home ? "page" : undefined} href="/">
+      <a aria-current={home ? "page" : undefined} href={import.meta.env.BASE_URL}>
         Главная
       </a>
-      <a aria-current={catalog ? "page" : undefined} href="/catalog">
+      <a aria-current={catalog ? "page" : undefined} href={`${import.meta.env.BASE_URL}#catalog`}>
         Каталог
       </a>
-      <a href="/#about">О бренде</a>
+      <a href={`${import.meta.env.BASE_URL}#about`}>О бренде</a>
     </>
   );
   return (
@@ -323,7 +329,7 @@ function App() {
           <div className="flex items-center gap-4">
             <a
               className="favorites flex items-center gap-2"
-              href="/favorites"
+              href={`${import.meta.env.BASE_URL}#favorites`}
               aria-label={"Избранное, " + favorites.length}
             >
               <Heart size={20} strokeWidth={1.6} />
@@ -355,7 +361,7 @@ function App() {
                   <br />
                   <em>блаженство</em>
                 </h1>
-                <a className="primary" href="/catalog">
+                <a className="primary" href={`${import.meta.env.BASE_URL}#catalog`}>
                   Смотреть каталог <ArrowRight size={21} />
                 </a>
               </div>
@@ -399,7 +405,7 @@ function App() {
             {home ? (
               <>
                 <h2>Популярные торты</h2>
-                <a className="more" href="/catalog">
+                <a className="more" href={`${import.meta.env.BASE_URL}#catalog`}>
                   Весь каталог <ArrowRight size={19} />
                 </a>
               </>
@@ -475,7 +481,7 @@ function App() {
                 <>
                   <h3>Здесь появятся любимые торты</h3>
                   <p>Нажмите на сердечко в каталоге, чтобы сохранить торт.</p>
-                  <a className="primary" href="/catalog">
+                  <a className="primary" href={`${import.meta.env.BASE_URL}#catalog`}>
                     Открыть каталог
                   </a>
                 </>
@@ -509,7 +515,7 @@ function App() {
                   встречаются сказочные домики, лесные зверята и любимые герои
                   детей.
                 </p>
-                <a href="/catalog" className="more">
+                <a href={`${import.meta.env.BASE_URL}#catalog`} className="more">
                   Выбрать торт <ArrowRight />
                 </a>
               </div>
