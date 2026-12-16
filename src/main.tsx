@@ -17,12 +17,12 @@ import "./style.css";
 function Stage({ cake, src }: { cake?: Cake; src?: string }) {
   return (
     <div className="stage">
-      <img className="ice" src="/images/ice.png" alt="" />
+      <img className="ice" src={`${import.meta.env.BASE_URL}images/ice.png`} alt="" />
       {(src || cake) && (
         <img
           key={src || cake?.id}
           className="cake"
-          src={src || "/images/" + cake?.id + "-clean.png"}
+          src={src || `${import.meta.env.BASE_URL}images/${cake?.id}-clean.png`}
           alt={cake?.name || "Ваш торт"}
         />
       )}
@@ -32,7 +32,7 @@ function Stage({ cake, src }: { cake?: Cake; src?: string }) {
 function Brand() {
   return (
     <a className="brand flex items-center gap-3" href="/">
-      <img src="/images/logo.png" alt="" />
+      <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" />
       <span>
         Ледяное
         <br />
@@ -499,7 +499,7 @@ function App() {
         {home && (
           <section id="about">
             <div className="wrap about">
-              <img src="/images/logo.png" alt="Ледяное блаженство" />
+              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Ледяное блаженство" />
               <div>
                 <div className="eyebrow">О бренде</div>
                 <h2>Ледяное блаженство</h2>

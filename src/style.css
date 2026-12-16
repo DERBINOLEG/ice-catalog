@@ -91,7 +91,7 @@ nav [aria-current]:after {
   background:
     linear-gradient(0deg, #04132c 0%, transparent 16%),
     linear-gradient(90deg, #03143188, transparent 70%),
-    url(/images/sky.png) center 65% / cover;
+    url(/ice-catalog/images/sky.png) center 65% / cover;
 }
 .heroInner {
   display: grid;
@@ -249,7 +249,7 @@ article {
 }
 .photo,
 .showcase {
-  background: #0b2850 url(/images/studio.jpg) center/cover;
+  background: #0b2850 url(/ice-catalog/images/studio.jpg) center/cover;
 }
 .photo {
   border-radius: 20px;
@@ -257,7 +257,7 @@ article {
   border: 1px solid #749ed642;
   background-image:
     radial-gradient(ellipse at 50% 48%, #285d93aa, transparent 75%),
-    url(/images/studio.jpg);
+    url(/ice-catalog/images/studio.jpg);
 }
 .photo .stage {
   width: 77%;
@@ -531,7 +531,7 @@ form .primary {
         transparent 72%,
         #04132c 100%
       ),
-      url(/images/sky.png);
+      url(/ice-catalog/images/sky.png);
   }
   .intro {
     text-align: center;
