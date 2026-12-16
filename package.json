@@ -1,0 +1,26 @@
+{
+  "name": "ice-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "lucide-react": "^0.544.0",
+    "@fontsource/manrope": "^5.2.6",
+    "@fontsource/cormorant-garamond": "^5.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "tailwindcss": "^4.1",
+    "@tailwindcss/vite": "^4.1",
+    "typescript": "^5.9",
+    "vite": "^7.1"
+  }
+}
